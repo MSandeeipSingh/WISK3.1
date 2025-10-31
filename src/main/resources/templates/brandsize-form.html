@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Brand Size Form</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+<body>
+<div class="container mt-5">
+    <h2 th:text="${size.id} != null ? 'Edit Brand Size' : 'Add New Brand Size'"></h2>
+
+    <form th:action="@{/brand-sizes/save}" th:object="${size}" method="post">
+        <input type="hidden" th:field="*{id}" />
+
+        <!-- Brand Dropdown -->
+        <div class="mb-3">
+            <label for="brandId" class="form-label">Brand</label>
+            <select th:field="*{brandId}" class="form-select" required>
+                <option value="">-- Select Brand --</option>
+                <th:block th:each="brand : ${brands}">
+                    <option th:value="${brand.id}"
+                            th:text="${brand.name}"
+                            th:selected="${brand.id} == ${size.brandId}"></option>
+                </th:block>
+            </select>
+        </div>
+
+        <!-- Size in ML -->
+        <div class="mb-3">
+            <label for="sizeMl" class="form-label">Size (ml)</label>
+            <input type="number" th:field="*{sizeMl}" class="form-control" required min="30" step="10" />
+        </div>
+
+        <!-- Pack Size -->
+        <div class="mb-3">
+            <label for="packSize" class="form-label">Pack Size</label>
+            <input type="number" th:field="*{packSize}" class="form-control" required min="1" />
+        </div>
+
+        <!-- MRP Price -->
+        <div class="mb-3">
+            <label for="mrpPrice" class="form-label">MRP Price</label>
+            <input type="number" th:field="*{mrpPrice}" class="form-control" required min="1" step="0.01" />
+        </div>
+
+        <!-- Purchase Price -->
+        <div class="mb-3">
+            <label for="purchasePrice" class="form-label">Purchase Price</label>
+            <input type="number" th:field="*{purchasePrice}" class="form-control" required min="1" step="0.01" />
+        </div>
+
+        <button type="submit" class="btn btn-primary">Save</button>
+        <a href="/brand-sizes" class="btn btn-secondary ms-2">Cancel</a>
+    </form>
+</div>
+</body>
+</html>
